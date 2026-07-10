@@ -1,26 +1,40 @@
 # AI Finance Advisor
 
-An AI-powered personal finance platform that helps users track spending, 
-understand their financial patterns, and get actionable advice through 
-natural conversation — not just dashboards.
+A full-stack personal finance platform that combines structured financial data with conversational AI. Users can track spending, generate reports, and ask natural-language questions—such as *"Where did I overspend this month?"*—and receive answers grounded in their actual transaction history.
 
-## What this is
-A full-stack finance advisor combining structured financial data (transactions, 
-budgets, reports) with conversational AI (Gemini) so users can ask questions 
-like "where did I overspend this month?" and get real answers grounded in 
-their actual data.
+## Overview
 
-## Stack
-- **Backend:** FastAPI, SQLAlchemy, JWT auth, Pandas (CSV parsing), ReportLab (PDF export)
-- **AI:** Google Gemini
-- **Frontend:** React + TypeScript + Vite, Recharts, Framer Motion
-- **Auth:** JWT-based, with demo data seeding for evaluation
+Most finance tools stop at dashboards. This project pairs traditional data management (transactions, budgets, reports) with an AI assistant powered by Google Gemini, so insights are accessible through conversation as well as charts.
 
-## Status
-Capstone build — Week 1 (Setup).
+**Planned capabilities:**
+
+- Transaction import and categorization (CSV)
+- Spending summaries and PDF report export
+- JWT-authenticated, multi-user support with demo data seeding
+- Chat-based financial Q&A grounded in user-specific data
+
+## Tech Stack
+
+| Layer | Technologies |
+|-------|-------------|
+| **Backend** | FastAPI, SQLAlchemy, JWT authentication |
+| **Data** | Pandas (CSV parsing), ReportLab (PDF export) |
+| **AI** | Google Gemini |
+| **Frontend** | React, TypeScript, Vite, Recharts, Framer Motion |
+
+## Project Status
+
+**Capstone project — Week 1 (setup phase)**
+
+The repository currently contains project scaffolding and documentation. Application code, setup instructions, and deployment configuration will be added as development progresses.
 
 ## Roadmap
+
 - [ ] Multi-turn conversational financial Q&A
-- [ ] Spending pattern / anomaly detection
+- [ ] Spending pattern and anomaly detection
 - [ ] Improved multi-user data isolation
 - [ ] Deployment hardening
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
