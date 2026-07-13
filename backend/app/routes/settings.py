@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -30,7 +31,14 @@ def _ensure_default_limits(db: Session, user: User) -> list[BudgetLimit]:
             created = True
 
     if created:
-        db.commit()
+        try:
+            db.commit()
+        except SQLAlchemyError as exc:
+            db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="Failed to initialize default budget limits.",
+            ) from exc
         db.refresh(user)
 
     return sorted(user.budget_limits, key=lambda item: item.category)
@@ -65,6 +73,20 @@ def update_budget_limits(
         else:
             limit.monthly_limit = item.monthly_limit
 
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Duplicate category in budget limits.",
+        ) from exc
+    except SQLAlchemyError as exc:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Failed to save budget limits.",
+        ) from exc
+
     db.refresh(current_user)
     return sorted(current_user.budget_limits, key=lambda item: item.category)

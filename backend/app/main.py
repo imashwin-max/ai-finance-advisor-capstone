@@ -1,9 +1,13 @@
+import logging
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import Base, SessionLocal, engine
 from app.routes import auth, settings
 from app.seed import seed_demo_user
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(title="AI Finance Advisor API")
 
@@ -25,6 +29,10 @@ def on_startup() -> None:
     db = SessionLocal()
     try:
         seed_demo_user(db)
+    except Exception:
+        db.rollback()
+        logger.exception("Failed to seed demo user during startup")
+        raise
     finally:
         db.close()
 
