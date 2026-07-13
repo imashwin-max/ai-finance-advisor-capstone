@@ -20,7 +20,9 @@ export function BudgetLimitsForm() {
   useEffect(() => {
     getBudgetLimits()
       .then(setLimits)
-      .catch((err: Error) => setError(err.message))
+      .catch((err) =>
+        setError(err instanceof Error ? err.message : "Failed to load budget limits."),
+      )
       .finally(() => setLoading(false));
   }, []);
 
