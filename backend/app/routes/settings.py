@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
+from app.constants import DEFAULT_BUDGET_CATEGORIES
 from app.database import get_db
 from app.deps import get_current_user
 from app.models import BudgetLimit, User
@@ -8,22 +9,16 @@ from app.schemas import BudgetLimitRead, BudgetLimitsUpdate
 
 router = APIRouter(prefix="/settings", tags=["settings"])
 
-DEFAULT_CATEGORIES = [
-    "Food",
-    "Transport",
-    "Entertainment",
-    "Shopping",
-    "Utilities",
-    "Healthcare",
-    "Other",
-]
+
+def _sorted_limits(user: User) -> list[BudgetLimit]:
+    return sorted(user.budget_limits, key=lambda item: item.category)
 
 
 def _ensure_default_limits(db: Session, user: User) -> list[BudgetLimit]:
     existing = {limit.category: limit for limit in user.budget_limits}
     created = False
 
-    for category in DEFAULT_CATEGORIES:
+    for category in DEFAULT_BUDGET_CATEGORIES:
         if category not in existing:
             limit = BudgetLimit(user_id=user.id, category=category, monthly_limit=0)
             db.add(limit)
@@ -33,7 +28,7 @@ def _ensure_default_limits(db: Session, user: User) -> list[BudgetLimit]:
         db.commit()
         db.refresh(user)
 
-    return sorted(user.budget_limits, key=lambda item: item.category)
+    return _sorted_limits(user)
 
 
 @router.get("/budget-limits", response_model=list[BudgetLimitRead])
@@ -67,4 +62,4 @@ def update_budget_limits(
 
     db.commit()
     db.refresh(current_user)
-    return sorted(current_user.budget_limits, key=lambda item: item.category)
+    return _sorted_limits(current_user)

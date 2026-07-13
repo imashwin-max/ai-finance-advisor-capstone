@@ -1,5 +1,6 @@
 import { FormEvent, useState } from "react";
 import { login } from "../api/auth";
+import { getErrorMessage } from "../utils/errors";
 
 interface LoginPageProps {
   onSuccess: () => void;
@@ -20,7 +21,7 @@ export function LoginPage({ onSuccess }: LoginPageProps) {
       await login(email, password);
       onSuccess();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Login failed.");
+      setError(getErrorMessage(err, "Login failed."));
     } finally {
       setLoading(false);
     }
