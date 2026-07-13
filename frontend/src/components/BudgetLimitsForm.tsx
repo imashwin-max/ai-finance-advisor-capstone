@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { getBudgetLimits, updateBudgetLimits } from "../api/settings";
 import type { BudgetLimit } from "../types/budget";
+import { getErrorMessage } from "../utils/errors";
 
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat("en-US", {
@@ -20,7 +21,7 @@ export function BudgetLimitsForm() {
   useEffect(() => {
     getBudgetLimits()
       .then(setLimits)
-      .catch((err: Error) => setError(err.message))
+      .catch((err) => setError(getErrorMessage(err, "Failed to load budget limits.")))
       .finally(() => setLoading(false));
   }, []);
 
@@ -52,7 +53,7 @@ export function BudgetLimitsForm() {
       setLimits(updated);
       setSuccess("Budget limits saved successfully.");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to save budget limits.");
+      setError(getErrorMessage(err, "Failed to save budget limits."));
     } finally {
       setSaving(false);
     }
