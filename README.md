@@ -38,3 +38,15 @@ The repository currently contains project scaffolding and documentation. Applica
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
+
+## Workflow drill (Foundations)
+
+Settings form built twice to practice directed AI use:
+
+| Branch | Prompt style |
+|--------|--------------|
+| `feature/settings-form-v1-vague` | One-line / low-context prompt |
+| `feature/settings-form-v2-precise` | Explore → plan → code + tests/build gate |
+
+Comparison write-up: [`WORKFLOW.md`](./WORKFLOW.md). Prompts: [`PROMPTS.md`](./PROMPTS.md). Rules learned: [`CLAUDE.md`](./CLAUDE.md).
+

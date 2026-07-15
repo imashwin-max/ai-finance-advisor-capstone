@@ -230,6 +230,24 @@ input {
   border: 1px solid #a7f3d0;
 }
 
+.field-error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 0.85rem;
+}
+
+.input-wrapper:has(input[aria-invalid="true"]) {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.btn-primary:focus-visible,
+.btn-ghost:focus-visible,
+input:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
 .status-message {
   color: #64748b;
 }
