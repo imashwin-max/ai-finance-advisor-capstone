@@ -1,0 +1,12 @@
+date,amount,category,type,transaction_id
+2026-07-14,250,Food,expense,txn-001
+2026-07-16,300,Food,expense,txn-002
+2026-07-16,100,Shopping,expense,txn-003
+2026-07-19,150,Utilities,expense,txn-004
+2026-07-21,400,Food,expense,txn-005
+2026-07-23,550,Food,expense,txn-006
+2026-07-24,150,Transport,expense,txn-007
+2026-07-25,180,Utilities,expense,txn-008
+2026-07-26,220,Shopping,expense,txn-009
+2026-07-27,80,Healthcare,expense,txn-010
+2026-07-27,5000,Salary,income,txn-011

@@ -1,7 +1,15 @@
 import { useState } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import {
+  BrowserRouter,
+  Navigate,
+  NavLink,
+  Route,
+  Routes,
+} from "react-router-dom";
+
 import { clearToken, getToken } from "./api/client";
 import { LoginPage } from "./pages/LoginPage";
+import { ReviewPage } from "./pages/ReviewPage";
 import { SettingsPage } from "./pages/SettingsPage";
 
 function AppRoutes() {
@@ -21,7 +29,22 @@ function AppRoutes() {
       <nav className="top-nav">
         <span className="brand">AI Finance Advisor</span>
         <div className="nav-actions">
-          <span className="nav-link nav-link-active">Settings</span>
+          <NavLink
+            to="/review"
+            className={({ isActive }) =>
+              isActive ? "nav-link nav-link-active" : "nav-link"
+            }
+          >
+            Weekly review
+          </NavLink>
+          <NavLink
+            to="/settings"
+            className={({ isActive }) =>
+              isActive ? "nav-link nav-link-active" : "nav-link"
+            }
+          >
+            Settings
+          </NavLink>
           <button type="button" className="btn-ghost" onClick={handleLogout}>
             Sign out
           </button>
@@ -30,9 +53,10 @@ function AppRoutes() {
 
       <main>
         <Routes>
-          <Route path="/" element={<Navigate to="/settings" replace />} />
+          <Route path="/" element={<Navigate to="/review" replace />} />
+          <Route path="/review" element={<ReviewPage />} />
           <Route path="/settings" element={<SettingsPage />} />
-          <Route path="*" element={<Navigate to="/settings" replace />} />
+          <Route path="*" element={<Navigate to="/review" replace />} />
         </Routes>
       </main>
     </div>
